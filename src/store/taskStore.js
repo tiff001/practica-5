@@ -1,3 +1,4 @@
+import { query } from "firebase/firestore";
 import { create } from "zustand";
 
 export const useTaskStore = create ((set) => ({
@@ -10,9 +11,10 @@ export const useTaskStore = create ((set) => ({
     //Filtros activos
     currentFilter: 'all',
     currentCategory: 'all', 
+    searchQuery: '',
 
     //Reemplazar todas las tareas 
-    setTask: (tasks) => set({tasks, loading:false, error:null}),
+    setTasks: (tasks) => set({tasks, loading:false, error:null}),
 
     //Agregar una nueva tarea 
     addTask: (task) => set ((state) => ({
@@ -21,7 +23,7 @@ export const useTaskStore = create ((set) => ({
 
     //Actualizar tarea por ID
     updateTask:(taskId, updatedTask) => set ((state) =>({
-        task: state.tasks.map((task) =>
+        tasks: state.tasks.map((task) =>
         task.id === taskId? {...task, ...updatedTask}: task
         )
     })),
@@ -36,6 +38,8 @@ export const useTaskStore = create ((set) => ({
 
     //Cambiar categoría activa
     setCategory: (category) => set({currentCategory:category}),
+
+    setSearchQuery: (query) => set({searchQuery: query}),
 
     //Estados de carga y error 
     setLoading: (loading) => set({loading}),

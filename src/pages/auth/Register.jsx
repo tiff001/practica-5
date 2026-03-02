@@ -118,7 +118,7 @@ export default function Register() {
 
 				<p className="text-center mt-6 text-gray-600">
 					¿Ya tienes cuenta?{' '}
-					<Link to="/" className="text-blue-600 hover:underline font-medium">
+					<Link to="/" className="text-blue-800 hover:underline font-medium">
 						Inicia sesión aquí
 					</Link>
 				</p>

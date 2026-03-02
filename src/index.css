@@ -1,19 +1,68 @@
 @import "tailwindcss";
 
-@layer components {
-.btn-primary {
-@apply bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors;
+@layer base {
+ 
+
+    body.dark {
+        @apply bg-gray-900 text-gray-200;
+    }
 }
-.btn-secondary {
-@apply bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded-lg transition-colors;
+
+    @layer components {
+
+    .btn-primary {
+    @apply bg-blue-700 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors;
+    }
+    .btn-secondary {
+    @apply bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded-lg transition-colors;
+    }
+    .btn-danger {
+    @apply bg-red-600 hover:bg-red-800 text-white font-semibold py-2 px-4 rounded-lg transition-colors;
+    }
+    .input-field {
+    @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-700 focus:border-transparent outline-none;
+    }
+    .card {
+    @apply bg-white rounded-lg shadow-md p-6;
+    }
+
+    body.dark .btn-secondary {
+        @apply bg-slate-700 text-slate-200 hover:bg-slate-800 border border-slate-700;
+    }
+
+body.dark .btn-primary {
+  @apply bg-gray-700 hover:bg-gray-600 text-white border border-gray-600;
 }
-.btn-danger {
-@apply bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors;
+
+    body.dark .btn-danger {
+        @apply bg-red-600 hover:bg-red-700 text-white border border-red-700;
+    }
+
+body.dark .card {
+  @apply bg-gray-900 text-gray-200 border border-gray-700 shadow-lg;
 }
-.input-field {
-@apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none;
+
 }
-.card {
-@apply bg-white rounded-lg shadow-md p-6;
-}
+
+@layer utilities {
+
+  .theme-dark .text-gray-900 { @apply text-slate-100; }
+  .theme-dark .text-gray-800 { @apply text-slate-100; }
+  .theme-dark .text-gray-700 { @apply text-slate-200; }
+  .theme-dark .text-gray-600 { @apply text-slate-300; }
+  .theme-dark .text-gray-500 { @apply text-slate-400; }
+
+
+  .theme-dark .placeholder\:text-gray-400::placeholder { @apply text-slate-400; }
+  .theme-dark input,
+  .theme-dark textarea,
+  .theme-dark select { @apply text-slate-100; }
+
+  .theme-dark .bg-white { @apply bg-slate-900; }
+  .theme-dark .bg-gray-50 { @apply bg-slate-950; }
+  .theme-dark .bg-gray-100 { @apply bg-slate-900; }
+
+
+  .theme-dark .border-gray-200 { @apply border-slate-700; }
+  .theme-dark .border-gray-300 { @apply border-slate-600; }
 }

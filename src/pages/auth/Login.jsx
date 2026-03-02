@@ -102,7 +102,7 @@ export default function Login() {
                 </form>
                 <p className="text-center mt-6 text-gray-600">
                     ¿No tienes cuenta? {''}
-                    <Link to="/register" className="text-blue-600 hover:underline font-medium">
+                    <Link to="/register" className="text-blue-800 hover:underline font-medium">
                         Regístrate aquí
                     </Link>
 

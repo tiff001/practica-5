@@ -1,17 +1,34 @@
-import { useUIStore } from './store/uiStore';
+import { useEffect } from "react";
+import { Toaster } from "react-hot-toast";
+import { useUIStore } from "./store/uiStore";
+import AppRouter from './routes/AppRouter';
 
 function App() {
-  const { theme, toggleTheme } = useUIStore();
-  
-  return (
-    <div className={`min-h-screen ${theme === 'dark' ? 'bg-gray-900' : 'bg-gray-50'}`}>
-      <h1 className={`text-4xl font-bold text-center pt-10 ${theme === 'dark' ? 'text-white' : 'text-blue-600'}`}>
-        Task Manager Pro
-      </h1>
-      <button onClick={toggleTheme} className="btn-primary mx-auto block mt-4">
-        Cambiar a {theme === 'dark' ? 'Light' : 'Dark'}
-      </button>
-    </div>
-  );
+	const theme = useUIStore((state) => state.theme);
+
+	useEffect(() => {
+		if (theme === 'dark') {
+			document.body.classList.add('dark');
+		} else {
+			document.body.classList.remove('dark');
+		}
+	}, [theme]);
+
+	return (
+		<>
+			<AppRouter />
+			<Toaster
+				position="top-right"
+				toastOptions={{
+					style: {
+						background: theme === 'dark' ? '#0f172a' : '#ffffff',
+						color: theme === 'dark' ? '#e2e8f0' : '#0f172a',
+						border: theme === 'dark' ? '1px solid #1f2937' : '1px solid #e2e8f0'
+					}
+				}}
+			/>
+		</>
+	);
 }
+
 export default App;
